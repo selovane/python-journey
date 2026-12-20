@@ -1,13 +1,15 @@
+nums = input().split()
+for i in range(len(nums)):
+    nums[i] = int(nums[i])
 
-nums = [int(x) for x in input('Enter numbers: ').split()]
-cnt = len(nums)
-ttl = sum(nums)
-if cnt == 0:
+count = len(nums)
+total = sum(nums)
+if count == 0:
     print('List must have at least 1 item')
 else:
-    avr = f'{ttl / cnt:.2f}'
+    average = total / count
 
-    print(cnt, ttl, avr)
+    print(f'Length of the list: {count}\nTotal: {total} \nAverage:{average:.2f}')
 
     mx = nums[0]
     mn = nums[0]
