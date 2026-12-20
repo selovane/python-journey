@@ -1,7 +1,7 @@
-
-number = -1
-while number < 0:
+while True:
     number = int(input('Enter a positive number: '))
+    if number > 0:
+        break
 
 total = 0
 while number > 0:
