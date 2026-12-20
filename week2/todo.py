@@ -1,5 +1,4 @@
-
-tasks = ['Read book', 'Do homework', 'Clean room', 'Go for a walk', 'Call parents']
+tasks = []
 while True:
     choice = int(input('''
 Choose operation
@@ -11,8 +10,12 @@ Choose operation
 Operation: '''))
 
     if choice == 1:
-        task = input('Enter the task: ')
-        tasks.append(task)
+        print('Enter the task: ', end='')
+        while True:
+            task = input("Task can't be empty:" ).strip()
+            if len(task):
+                tasks.append(task)
+                break
         print('Task was added successfully!')
 
     elif choice == 2:
@@ -23,14 +26,18 @@ Operation: '''))
                 print(f'{i}. {task}')
 
     elif choice == 3:
-        while True:
-            task_id = int(input('Enter task id to mark it done: '))
-            if 0 < task_id <= len(tasks):
-                tasks.pop(task_id - 1)
-                print('Task was deleted successfully!')
-                break
-            else:
-                print('Invalid task id')
+        if len(tasks) == 0:
+            print('There is no task!')
+
+        else:
+            while True:
+                task_id = int(input('Enter task id to mark it done: '))
+                if 0 < task_id <= len(tasks):
+                    tasks.pop(task_id - 1)
+                    print('Task was deleted successfully!')
+                    break
+                else:
+                    print('Invalid task id')
 
     elif choice == 4:
         break
