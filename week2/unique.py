@@ -1,16 +1,14 @@
-
 items = input('Enter items: ')
 items = items.split()
+uq_items = []
 unique_items = set()
 
-i = 0
-while i < len(items):
-    item = items[i]
+for item in items:
     if item in unique_items:
-        items.pop(i)
+        continue
 
-    else:
-        unique_items.add(item)
-        i += 1
+    unique_items.add(item)
+    uq_items.append(item)
 
-print(items)
+print("".join(uq_items))
+
