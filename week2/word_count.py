@@ -1,9 +1,11 @@
 
 sentence = input('Enter a sentence: ')
-sentence = sentence.strip('.,!?')
-sentence = sentence.lower()
 words = sentence.split()
-common_word = 'None'
+for i in range(len(words)):
+    words[i] = words[i].strip('.,!?')
+    words[i] = words[i].lower()
+
+common_word = None
 count = 0
 
 word_count = {}
@@ -13,6 +15,8 @@ for word in words:
         common_word = word
         count = word_count[word]
 
-print(word_count)
+for key, value in word_count.items():
+    print(f'{key}: {value}')
+
 print('Most common word:', common_word)
 print('Count:', count)
