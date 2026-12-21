@@ -13,5 +13,5 @@ if action in ROLE_PERMISSIONS.get(role, set()):
 else:
     print('Denied')
 
-print('Roles that admin has but not editor:',
-      ROLE_PERMISSIONS.get('admin') - ROLE_PERMISSIONS.get('editor'))
+print('Permissions that admin has but not editor:',
+      ROLE_PERMISSIONS['admin'] - ROLE_PERMISSIONS['editor'])
