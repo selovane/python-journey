@@ -7,7 +7,7 @@ for i in range(len(words)):
 
 word_count = {}
 for word in words:
-    if len(word):
+    if word:
         word_count[word] = word_count.get(word, 0) + 1
 
 word_count = dict(sorted(word_count.items(), key=lambda pair: pair[1], reverse=True))
