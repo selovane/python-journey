@@ -1,13 +1,11 @@
-def is_allowed(role, action):
-    if action in ROLE_PERMISSIONS.get(role, set()):
-        return True
-    return  False
-
 ROLE_PERMISSIONS = {
     'viewer': {'read'},
     'editor': {'read', 'write'},
     'admin': {'read', 'write', 'delete'}
 }
+
+def is_allowed(role, action):
+    return action in ROLE_PERMISSIONS.get(role, set())
 
 role = input('Enter a role: ')
 action = input('Enter an action: ')
